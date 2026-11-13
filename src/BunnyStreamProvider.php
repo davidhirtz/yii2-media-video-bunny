@@ -53,6 +53,18 @@ class BunnyStreamProvider extends BaseObject implements ListableStreamProviderIn
     public float $uploadTimeout = 3600;
 
     #[Override]
+    public function init(): void
+    {
+        $params = Yii::$app->params;
+
+        $this->libraryId ??= isset($params['bunnyStreamLibraryId']) ? (string)$params['bunnyStreamLibraryId'] : null;
+        $this->apiKey ??= isset($params['bunnyStreamApiKey']) ? (string)$params['bunnyStreamApiKey'] : null;
+        $this->cdnHost ??= isset($params['bunnyStreamCdnHost']) ? (string)$params['bunnyStreamCdnHost'] : null;
+
+        parent::init();
+    }
+
+    #[Override]
     public function getName(): string
     {
         return self::NAME;

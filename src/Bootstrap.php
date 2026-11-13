@@ -24,7 +24,7 @@ class Bootstrap implements ConfigBootstrapInterface
             'components' => [
                 'videoStream' => [
                     'class' => StreamManager::class,
-                    'provider' => static fn (): BunnyStreamProvider => self::createProvider(),
+                    'provider' => BunnyStreamProvider::class,
                 ],
             ],
             'sensitiveParams' => [
@@ -40,25 +40,5 @@ class Bootstrap implements ConfigBootstrapInterface
     public function bootstrap($app): void
     {
         Yii::setAlias('@media-video-bunny', __DIR__);
-    }
-
-    protected static function createProvider(): BunnyStreamProvider
-    {
-        $params = Yii::$app->params;
-
-        return Yii::$container->get(BunnyStreamProvider::class, [], [
-            'libraryId' => self::getParam($params, 'bunnyStreamLibraryId'),
-            'apiKey' => self::getParam($params, 'bunnyStreamApiKey'),
-            'cdnHost' => self::getParam($params, 'bunnyStreamCdnHost'),
-        ]);
-    }
-
-    /**
-     * @param array<array-key, mixed> $params
-     */
-    private static function getParam(array $params, string $name): ?string
-    {
-        $value = $params[$name] ?? null;
-        return is_string($value) || is_int($value) ? (string)$value : null;
     }
 }
